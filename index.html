@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TEAM ASTRA HACKS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #050505;
+            --card-bg: #141414;
+            --neon-green: #00ff41;
+            --neon-pink: #ff0055;
+            --neon-blue: #00ccff;
+            --neon-yellow: #ffee00;
+            --text: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Rajdhani', sans-serif;
+            padding-bottom: 90px; /* Extra space for footer */
+        }
+
+        /* Header with Glow */
+        .header {
+            background: linear-gradient(180deg, #000 0%, transparent 100%);
+            padding: 25px 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            letter-spacing: 3px;
+            color: var(--text);
+            text-shadow: 0 0 15px var(--neon-green), 0 0 30px var(--neon-green);
+            animation: pulse-text 2s infinite;
+        }
+
+        @keyframes pulse-text {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; text-shadow: 0 0 20px var(--neon-green); }
+            100% { opacity: 1; }
+        }
+
+        /* Container */
+        .container { padding: 15px; }
+
+        /* Hack Box Styling */
+        .hack-box {
+            background: var(--card-bg);
+            margin-bottom: 15px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #333;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: transform 0.2s;
+        }
+
+        .hack-box:active { transform: scale(0.98); }
+
+        /* Badges (New/Hot) */
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #000;
+            z-index: 10;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        .badge-new { background: var(--neon-blue); }
+        .badge-hot { background: var(--neon-pink); animation: shake 1s infinite; }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg); }
+            75% { transform: rotate(3deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Status Light */
+        .status-light {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #333;
+            box-shadow: inset 0 0 2px rgba(0,0,0,0.5);
+        }
+        .status-working { background: var(--neon-green); box-shadow: 0 0 8px var(--neon-green); animation: blink 1.5s infinite; }
+        .status-expired { background: #ff3333; box-shadow: 0 0 8px #ff3333; }
+
+        @keyframes blink { 50% { opacity: 0.4; } }
+
+        /* Header Area of Box */
+        .box-header {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .left-info { display: flex; align-items: center; gap: 12px; }
+
+        .icon-box {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            color: #000;
+        }
+
+        .tool-info h3 { font-size: 18px; margin-bottom: 2px; }
+        .tool-info p { font-size: 13px; color: #aaa; }
+
+        .price-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+
+        /* Colors for Icons */
+        .wa-box .icon-box { background: #25D366; }
+        .ig-box .icon-box { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; }
+        .fb-box .icon-box { background: #1877F2; }
+        .tt-box ..icon-box { background: #000; border: 1px solid #333; color: white; }
+        .tg-box .icon-box { background: #0088cc; }
+        .snap-box .icon-box { background: #FFFC00; }
+
+        /* Details Section */
+        .details-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background: #1a1a1a;
+            border-top: 1px solid #333;
+        }
+
+        .details-inner { padding: 15px; }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+        .feature-list li {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+        }
+        .feature-list li i { color: var(--neon-green); margin-right: 8px; font-size: 12px; }
+
+        .stock-counter {
+            font-size: 13px;
+            color: var(--neon-yellow);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .buy-btn-small {
+            width: 100%;
+            padding: 12px;
+            background: var(--neon-green);
+            border: none;
+            color: #000;
+            font-weight: 800;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+        }
+
+        /* Footer */
+        .footer-links {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #0a0a0a;
+            padding: 12px 5px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #333;
+            z-index: 99;
+        }
+
+        .social-btn {
+            text-decoration: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            gap: 4px;
+            width: 60px;
+        }
+
+        .social-btn i { font-size: 22px; }
+        .social-btn.whatsapp { color: #25D366; }
+        .social-btn.telegram { color: #0088cc; }
+        .social-btn.youtube { color: #FF0000; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>ASTRA HACK STORE <i class="fas fa-bol"></i></h1>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- 1. WhatsApp Spy (Working + New) -->
+        <div class="hack-box wa-box" onclick="toggleDetails(this)">
+            <span class="badge badge-new">NEW</span>
+            <div class="status-light status-working"></div>
+            <div class="box-header">
+                <div class="left-info">
+                    <div class="icon-box"><i class="fab fa-whatsapp"></i></div>
+                    <div class="tool-info">
+                        <h3>WA Spy Pro V2</h3>
+                        <p> TARGET NUMBER REQUIRED</p>
+                    </div>
+                </div>
+                <span class="price-tag">$40</span>
+            </div>
+            <div class="details-content">
+                <div class="details-inner">
+                    <span class="stock-counter"><i class="fas fa-fire"></i> Only 4 Left in Stock!</span>
+                    <ul class="feature-list"
+                      <li><i class="fas fa-check"></i> Catogary: Web Application & Apk Tool</li>
+                        <li><i class="fas fa-check"></i> Read All Messages/contacts</li>
+                        <li><i class="fas fa-check"></i> Get All photos/videos</li>
+                        <li><i class="fas fa-check"></i> Get All Voices/Documents</li>
+                    </ul>
+                    <button class="buy-btn-small" onclick="event.stopPropagation(); buyNow('WA Spy Pro V2')">Buy Now - $40</button>
+                </div>
+            </div>
+        </div>
+        
+         <div class="hack-box wa-box" onclick="toggleDetails(this)">
+            <span class="badge badge-new">NEW</span>
+            <div class="status-light status-working"></div>
+            <div class="box-header">
+                <div class="left-info">
+                    <div class="icon-box"><i class="fab fa-whatsapp"></i></div>
+                    <div class="tool-info">
+                        <h3>WA BAN Pro V3.5</h3>
+                        <p>REQUIRED ONLY TARGET NUM</p>
+                    </div>
+                </div>
+                <span class="price-tag">$15</span>
+            </div>
+            <div class="details-content">
+                <div class="details-inner">
+                    <span class="stock-counter"><i class="fas fa-fire"></i> Only 8 Left in Stock!</span>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Catogary: Apk Tool </li>
+                        <li><i class="fas fa-check"></i> Lifetime Account Delete</li>
+                        <li><i class="fas fa-check"></i> Just One Click Account Remove</li>
+                        <li><i class="fas fa-check"></i> Permenent Ban</li>
+                    </ul>
+                    <button class="buy-btn-small" onclick="event.stopPropagation(); buyNow('WA Spy Pro V2')">Buy Now - $15</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Instagram (Hot) -->
+        <div class="hack-box ig-box" onclick="toggleDetails(this)">
+            <span class="badge badge-hot">HOT 🔥</span>
+            <div class="status-light status-working"></div>
+            <div class="box-header">
+                <div class="left-info">
+                    <div class="icon-box"><i class="fab fa-instagram"></i></div>
+                    <div class="tool-info">
+                        <h3>Insta Hack</h3>
+                        <p>ONLY USERNAME REQUIRED</p>
+                    </div>
+                </div>
+                <span class="price-tag">$40</span>
+            </div>
+            <div class="details-content">
+                <div class="details-inner">
+                    <span class="stock-counter"><i class="fas fa-users"></i> 150+ Active Users</span>
+                    <ul class="feature-list">
+                       <li><i class="fas fa-check"></i> Catogary: Apk Tool</li>
+                        <li><i class="fas fa-check"></i> Unlimited Account Hack</li>
+                        <li><i class="fas fa-check"></i> Hack Any Account</li>
+                        <li><i class="fas fa-check"></i> See Password/Numbers</li>
+                    </ul>
+                    <button class="buy-btn-small" onclick="event.stopPropagation(); buyNow('Insta DM')">Buy Now - $40</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Facebook -->
+        <div class="hack-box fb-box" onclick="toggleDetails(this)">
+            <div class="status-light status-working"></div>
+            <div class="box-header">
+                <div class="left-info">
+                    <div class="icon-box"><i class="fab fa-facebook-f"></i></div>
+                    <div class="tool-info">
+                        <h3>FB Account Hack</h3>
+                        <p>Email & Phone Required</p>
+                    </div>
+                </div>
+                <span class="price-tag">$35</span>
+            </div>
+            <div class="details-content">
+                <div class="details-inner">
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Catogary: web Application/ Apk Tool</li>
+                        <li><i class="fas fa-check"></i> Hack Any Account</li>
+                        <li><i class="fas fa-check"></i> Access Lifetime</li>
+                    </ul>
+                    <button class="buy-btn-small" onclick="event.stopPropagation(); buyNow('FB Dump')">Buy Now - $35</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. TikTok -->
+        <div class="hack-box tt-box" onclick="toggleDetails(this)">
+            <span class="badge badge-new">VIRAL</span>
+            <div class="status-light status-working"></div>
+            <div class="box-header">
+                <div class="left-info">
+                    <div class="icon-box"><i class="fab fa-tiktok"></i></div>
+                    <div class="tool-info">
+                        <h3>TikTok Views</h3>
+                        <p>Instant 1M Views</p>
+                    </div>
+                </div>
+                <span class="price-tag">$12</span>
+            </div>
+            <div class="details-content">
+                <div class="details-inner">
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Real Views (No Bot)</li>
+                        <li><i class="fas fa-check"></i> Likes Boost</li>
+                        <li><i class="fas fa-check"></i> 24/7 Support</li>
+                    </ul>
+                    <button class="buy-btn-small" onclick="event.stopPropagation(); buyNow('TikTok Views')">Buy Now - $12</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hack-box tt-box" onclick="toggleDetails(this)">
+            <span class="badge badge-new">HACK</span>
+            <div class="status-light status-working"></div>
+            <div class="box-header">
+                <div class="left-info">
+                    <div class="icon-box"><i class="fab fa-tiktok"></i></div>
+                    <div class="tool-info">
+                        <h3>TikTok Hack</h3>
+                        <p>Only Username Required</p>
+                    </div>
+                </div>
+                <span class="price-tag">$20</span>
+            </div>
+            <div class="details-content">
+                <div class="details-inner">
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> TikTok Account Hack</li>
+                        <li><i class="fas fa-check"></i> Hack Any Account</li>
+                        <li><i class="fas fa-check"></i> Required Only Username</li>
+                    </ul>
+                    <button class="buy-btn-small" onclick="event.stopPropagation(); buyNow('TikTok Views')">Buy Now - $20</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Telegram -->
+        <div class="hack-box tg-box" onclick="toggleDetails(this)">
+            <div class="status-light status-working"></div>
+            <div class="box-header">
+                <div class="left-info">
+                    <div class="icon-box"><i class="fab fa-telegram-plane"></i></div>
+                    <div class="tool-info">
+                        <h3>TG Number Spy</h3>
+                        <p>Get Target Phone Number</p>
+                    </div>
+                </div>
+                <span class="price-tag">$25</span>
+            </div>
+            <div class="details-content">
+                <div class="details-inner">
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> By Username</li>
+                        <li><i class="fas fa-check"></i> Real-time Update/Data</li>
+                    </ul>
+                    <button class="buy-btn-small" onclick="event.stopPropagation(); buyNow('TG Grab')">Buy Now - $25</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Snapchat -->
+        <div class="hack-box snap-box" onclick="toggleDetails(this)">
+            <div class="status-light status-working"></div>
+            <div class="box-header">
+                <div class="left-info">
+                    <div class="icon-box"><i class="fab fa-snapchat-ghost"></i></div>
+                    <div class="tool-info">
+                        <h3>Snapchat Hack</h3>
+                        <p>REQUIRED ONLY USERNAME</p>
+                    </div>
+                </div>
+                <span class="price-tag">$45</span>
+            </div>
+            <div class="details-content">
+                <div class="details-inner">
+                    <ul class="feature-list">
+                      <li><i class="fas fa-check"></i> Hack Any snap Account</li>
+                        <li><i class="fas fa-check"></i> Track Every message</li>
+                        <li><i class="fas fa-check"></i> View Snaps Remotely</li>
+                    </ul>
+                    <button class="buy-btn-small" onclick="event.stopPropagation(); buyNow('Snap Map')">Buy Now - $45</button>
+                </div>
+            </div>
+        </div>
+        <div class="hack-box mobile-box" onclick="toggleDetails(this)">
+            <div class="status-light status-working"></div>
+            <div class="box-header">
+                <div class="left-info">
+                    <div class="icon-box"><i class="fab fa-mobile-ghost"></i></div>
+                    <div class="tool-info">
+                        <h3>Other Hacking Tools</h3>
+                        <p>Mobile Hacks Pc Hacks</p>
+                    </div>
+                </div>
+                <span class="price-tag"></span>
+            </div>
+            <div class="details-content">
+                <div class="details-inner">
+                    <ul class="feature-list">
+                      <li><i class="fas fa-check"></i> Full Mobile Hack Get Target All Data</li>
+                        <li><i class="fas fa-check"></i> Gallery Hack/Delete All Target Dat Hack</li>
+                        <li><i class="fas fa-check"></i> Control Everything/Hack Any PC Or Laptop</li>
+                        <li><i class="fas fa-check"></i> All Hacks Available Contact Us +923283545270</li>
+                    </ul>
+                    <button class="buy-btn-small" onclick="event.stopPropagation(); buyNow('Snap Map')">Buy Now  </button>
+                </div>
+            </div>
+        </div>
+        <div class="hack-box mobile-box" onclick="toggleDetails(this)">
+            <div class="status-light status-working"></div>
+            <div class="box-header">
+                <div class="left-info">
+                    <div class="icon-box"><i class="fab fa-mobile-ghost"></i></div>
+                    <div class="tool-info">
+                        <h3>Our free Tools And websites</h3>
+                        <p>Team Astra Tools And webs</p>
+                    </div>
+                </div>
+                <span class="price-tag"></span>
+            </div>
+            <div class="details-content">
+                <div class="details-inner">
+                    <ul class="feature-list">
+                      <li><i class="fas fa-check"></i> Free Hacking Tools</li>
+                        <li><i class="fas fa-check"></i> Our portfolio website</li>
+                        <li><i class="fas fa-check"></i> Black Hat Hacker</li>
+                        <li><i class="fas fa-check"></i> Astra Hacker Contact Us +923283545270</li>
+                    </ul>
+                   <button class="buy-btn-small"
+onclick="window.location.href='https://team-astra-mega-website-com.vercel.app/'">
+Visit Now
+</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-links">
+        <a href="https://whatsapp.com/channel/0029VbAjiLb4inosATNJMc2U" class="social-btn whatsapp">
+            <i class="fab fa-whatsapp"></i>
+            <span>Channel</span>
+        </a>
+        <a href="https://chat.whatsapp.com/HZtoprbMiHsLSATWBzQlZ5" class="social-btn whatsapp">
+            <i class="fab fa-whatsapp"></i>
+            <span>Group</span>
+        </a>
+        <a href="https://t.me/sarmadmods" class="social-btn telegram">
+            <i class="fab fa-telegram-plane"></i>
+            <span>Telegram</span>
+        </a>
+    </div>
+
+    <script>
+        function toggleDetails(element) {
+            let allContent = document.querySelectorAll('.details-content');
+            allContent.forEach(item => {
+                if (item.parentElement !== element) {
+                    item.style.maxHeight = null;
+                }
+            });
+
+            let content = element.querySelector('.details-content');
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+
+        function buyNow(toolName) {
+            let phone = "923283545270"; // Apna Number Dalein
+            let text = `Hi,Astra Sir I want to buy ${toolName}.`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+        }
+    </script>
+
+</body>
+</html>
